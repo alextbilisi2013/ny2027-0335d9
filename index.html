@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#081636">
+  <title>С Новым 2027 годом!</title>
+  <meta property="og:type" content="video.other">
+  <meta property="og:title" content="С Новым 2027 годом!">
+  <meta property="og:description" content="Новогоднее поздравление и песня">
+  <meta property="og:image" content="https://alextbilisi2013.github.io/ny2027-0335d9/poster.jpg">
+  <meta property="og:video" content="https://alextbilisi2013.github.io/ny2027-0335d9/video.mp4">
+  <meta property="og:video:type" content="video/mp4">
+  <meta property="og:video:width" content="720">
+  <meta property="og:video:height" content="1280">
+  <style>
+    :root {
+      --bg1: #071330;
+      --bg2: #0c354f;
+      --bg3: #181134;
+      --gold1: #fff1be;
+      --gold2: #f4c65c;
+      --gold3: #cf922a;
+      --ivory: #fffaf0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background: linear-gradient(170deg, var(--bg1) 0%, var(--bg2) 52%, var(--bg3) 100%);
+      color: var(--ivory);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: max(14px, env(safe-area-inset-top)) 14px max(22px, env(safe-area-inset-bottom));
+      position: relative;
+    }
+    /* Subtle twinkling stars (pure CSS, zero external requests) */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .star {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #ffe9a8;
+      opacity: .35;
+      animation: twinkle 3.2s ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: .2; transform: scale(.8); }
+      50% { opacity: .95; transform: scale(1.25); }
+    }
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 430px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    header {
+      text-align: center;
+      padding-top: 2px;
+    }
+    header .year {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      color: var(--gold2);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    header h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(24px, 6.2vw, 31px);
+      font-weight: 700;
+      background: linear-gradient(180deg, var(--gold1), var(--gold2), var(--gold3));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 2px 18px rgba(255, 200, 88, 0.22);
+    }
+    .player-shell {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 74vh;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #060f28;
+      border: 1.5px solid rgba(244, 206, 122, 0.45);
+      box-shadow:
+        0 18px 50px rgba(0, 0, 0, 0.55),
+        0 0 36px rgba(255, 204, 102, 0.14);
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #060f28;
+    }
+    .overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: radial-gradient(circle at center, rgba(6, 15, 40, 0.18) 0%, rgba(6, 15, 40, 0.56) 100%);
+      cursor: pointer;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+      border: 0;
+      width: 100%;
+      color: inherit;
+      font: inherit;
+    }
+    .overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .play-btn {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ffe9a4 0%, #f0b942 60%, #c98a22 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(244, 198, 92, 0.45), 0 0 0 8px rgba(255, 224, 130, 0.18);
+      transition: transform 0.18s ease;
+    }
+    .overlay:active .play-btn { transform: scale(0.94); }
+    .play-btn svg {
+      width: 34px;
+      height: 34px;
+      margin-left: 4px;
+      fill: #0b1838;
+    }
+    .play-label {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(8, 22, 54, 0.72);
+      border: 1px solid rgba(244, 206, 122, 0.45);
+      color: var(--ivory);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      width: 100%;
+    }
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff6dc;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(244, 206, 122, 0.4);
+    }
+    .dl-btn:active { background: rgba(255, 255, 255, 0.16); }
+    footer {
+      font-size: 12px;
+      color: rgba(255, 246, 224, 0.52);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true" id="stars"></div>
+
+  <main class="wrap">
+    <header>
+      <div class="year">★ 2027 ★</div>
+      <h1>С Новым годом!</h1>
+    </header>
+
+    <div class="player-shell">
+      <video id="video" controls playsinline webkit-playsinline preload="auto" poster="poster.jpg">
+        <source src="video.mp4" type="video/mp4">
+        Ваш браузер не поддерживает воспроизведение видео.
+      </video>
+      <button type="button" class="overlay" id="overlay" aria-label="Включить видео">
+        <span class="play-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+        <span class="play-label">Включить со звуком</span>
+      </button>
+    </div>
+
+    <div class="actions">
+      <a class="dl-btn" href="video.mp4" download="С Новым 2027 годом.mp4">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Сохранить на телефон
+      </a>
+    </div>
+
+    <footer>Пусть весь год будет тёплым, весёлым и ярким!</footer>
+  </main>
+
+  <script>
+    const stars = document.getElementById('stars');
+    for (let i = 0; i < 34; i++) {
+      const s = document.createElement('span');
+      s.className = 'star';
+      s.style.left = (Math.random() * 100) + '%';
+      s.style.top = (Math.random() * 100) + '%';
+      const sz = 2 + Math.random() * 3.5;
+      s.style.width = sz + 'px';
+      s.style.height = sz + 'px';
+      s.style.animationDelay = (Math.random() * 3.2) + 's';
+      s.style.animationDuration = (2.4 + Math.random() * 2.5) + 's';
+      stars.appendChild(s);
+    }
+
+    const video = document.getElementById('video');
+    const overlay = document.getElementById('overlay');
+
+    function startPlayback() {
+      video.muted = false;
+      const p = video.play();
+      if (p && p.then) {
+        p.then(() => overlay.classList.add('hidden')).catch(() => {
+          overlay.classList.add('hidden');
+        });
+      } else {
+        overlay.classList.add('hidden');
+      }
+    }
+
+    overlay.addEventListener('click', startPlayback);
+    video.addEventListener('play', () => overlay.classList.add('hidden'));
+    video.addEventListener('ended', () => {
+      overlay.classList.remove('hidden');
+      overlay.querySelector('.play-label').textContent = 'Посмотреть ещё раз';
+    });
+  </script>
+</body>
+</html>
